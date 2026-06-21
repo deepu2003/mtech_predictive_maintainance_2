@@ -1,0 +1,581 @@
+(.venv) PS D:\sem 02 apr 06-2026\3 subject project\Mtech_Predictive_Maintainance\Mtech_Predictive_Maintainance> py -3.13 -m evaluation.compare_all_models FD001
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1782016555.710904    3132 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1782016558.524632    3132 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+=========================================
+Comparing All Models on Dataset FD001
+=========================================
+Total engines evaluated: 100
+Total window sequences generated: 10196
+
+Evaluating model: LSTM
+I0000 00:00:1782016560.090986    3132 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+Raw -> MAE: 11.2679, RMSE: 15.3502
+Monotonic -> MAE: 11.4703, RMSE: 16.0005
+Strict Monotonic -> MAE: 46.4785, RMSE: 57.5234
+
+Evaluating model: GRU
+Raw -> MAE: 16.1691, RMSE: 21.1438
+Monotonic -> MAE: 16.4920, RMSE: 21.3373
+Strict Monotonic -> MAE: 57.1998, RMSE: 66.5952
+
+Evaluating model: BILSTM
+Raw -> MAE: 11.3652, RMSE: 15.9711
+Monotonic -> MAE: 12.1336, RMSE: 16.9927
+Strict Monotonic -> MAE: 45.1713, RMSE: 56.4424
+
+Evaluating model: CNN_LSTM
+Raw -> MAE: 11.6649, RMSE: 15.9813
+Monotonic -> MAE: 11.5130, RMSE: 15.7957
+Strict Monotonic -> MAE: 45.7282, RMSE: 56.8111
+
+Evaluating model: HYBRID_ATTENTION
+Raw -> MAE: 12.0622, RMSE: 15.9405
+Monotonic -> MAE: 12.2131, RMSE: 16.9097
+Strict Monotonic -> MAE: 45.7106, RMSE: 56.8969
+Model checkpoint not found for cnn_transformer at: saved_models/FD001_cnn_transformer_best.keras. Skipping.
+
+Saved comparison results to: results/FD001/model_comparison_v2.md
+           Model  Params  Inference Time (ms/engine)   Raw MAE  Raw RMSE  Physics MAE (Monotonic)  Physics RMSE (Monotonic)  Physics MAE (Strict)  Physics RMSE (Strict)
+            LSTM   22849                   21.047735 11.267876 15.350200                11.470294                 16.000530             46.478512              57.523407
+             GRU   17345                   18.230314 16.169058 21.143819                16.491985                 21.337311             57.199818              66.595198
+          BILSTM   66337                   37.440152 11.365173 15.971117                12.133611                 16.992655             45.171314              56.442397
+        CNN_LSTM   29281                   17.191107 11.664913 15.981314                11.512995                 15.795744             45.728172              56.811054
+HYBRID_ATTENTION   62449                   34.738646 12.062167 15.940476                12.213085                 16.909717             45.710625              56.896858
+(.venv) PS D:\sem 02 apr 06-2026\3 subject project\Mtech_Predictive_Maintainance\Mtech_Predictive_Maintainance> py -3.13 -m evaluation.compare_all_models FD002
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1782016690.087514   20588 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1782016692.721570   20588 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+=========================================
+Comparing All Models on Dataset FD002
+=========================================
+Total engines evaluated: 253
+Total window sequences generated: 26505
+
+Evaluating model: LSTM
+I0000 00:00:1782016695.206894   20588 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+Raw -> MAE: 23.0781, RMSE: 32.4892
+Monotonic -> MAE: 24.9939, RMSE: 34.8499
+Strict Monotonic -> MAE: 53.5169, RMSE: 66.0612
+
+Evaluating model: GRU
+Raw -> MAE: 23.1555, RMSE: 32.3807
+Monotonic -> MAE: 24.9084, RMSE: 34.6660
+Strict Monotonic -> MAE: 53.8009, RMSE: 66.2661
+
+Evaluating model: BILSTM
+Raw -> MAE: 22.6032, RMSE: 31.8289
+Monotonic -> MAE: 24.2743, RMSE: 34.1049
+Strict Monotonic -> MAE: 53.8118, RMSE: 66.2803
+
+Evaluating model: CNN_LSTM
+Raw -> MAE: 22.1740, RMSE: 31.6914
+Monotonic -> MAE: 25.9409, RMSE: 37.0980
+Strict Monotonic -> MAE: 53.7267, RMSE: 66.0714
+
+Evaluating model: HYBRID_ATTENTION
+Raw -> MAE: 23.3230, RMSE: 32.6282
+Monotonic -> MAE: 27.2074, RMSE: 37.9929
+Strict Monotonic -> MAE: 54.7473, RMSE: 67.6517
+Model checkpoint not found for cnn_transformer at: saved_models/FD002_cnn_transformer_best.keras. Skipping.
+
+Saved comparison results to: results/FD002/model_comparison_v2.md
+           Model  Params  Inference Time (ms/engine)   Raw MAE  Raw RMSE  Physics MAE (Monotonic)  Physics RMSE (Monotonic)  Physics MAE (Strict)  Physics RMSE (Strict)
+            LSTM   22849                   18.711757 23.078150 32.489166                24.993887                 34.849922             53.516945              66.061229
+             GRU   17345                   20.683086 23.155464 32.380697                24.908381                 34.665951             53.800911              66.266135
+          BILSTM   66337                   30.836957 22.603176 31.828943                24.274275                 34.104930             53.811825              66.280325
+        CNN_LSTM   29281                   14.918718 22.173998 31.691438                25.940948                 37.098048             53.726658              66.071439
+HYBRID_ATTENTION   62449                   31.705212 23.323021 32.628154                27.207424                 37.992852             54.747269              67.651718
+(.venv) PS D:\sem 02 apr 06-2026\3 subject project\Mtech_Predictive_Maintainance\Mtech_Predictive_Maintainance> py -3.13 -m evaluation.compare_all_models FD003
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1782016740.714217    2548 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1782016743.593306    2548 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+=========================================
+Comparing All Models on Dataset FD003
+=========================================
+Total engines evaluated: 100
+Total window sequences generated: 13696
+
+Evaluating model: LSTM
+I0000 00:00:1782016745.706163    2548 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+Raw -> MAE: 12.2926, RMSE: 16.5193
+Monotonic -> MAE: 13.0892, RMSE: 18.0156
+Strict Monotonic -> MAE: 51.6228, RMSE: 61.8990
+
+Evaluating model: GRU
+Raw -> MAE: 11.9877, RMSE: 16.6919
+Monotonic -> MAE: 12.8208, RMSE: 18.5562
+Strict Monotonic -> MAE: 51.9613, RMSE: 62.0987
+
+Evaluating model: BILSTM
+Raw -> MAE: 11.9651, RMSE: 16.1285
+Monotonic -> MAE: 12.9437, RMSE: 17.8307
+Strict Monotonic -> MAE: 52.1939, RMSE: 62.2350
+
+Evaluating model: CNN_LSTM
+Raw -> MAE: 11.4361, RMSE: 14.8645
+Monotonic -> MAE: 12.5661, RMSE: 16.9493
+Strict Monotonic -> MAE: 50.7612, RMSE: 60.9924
+
+Evaluating model: HYBRID_ATTENTION
+Raw -> MAE: 11.1049, RMSE: 15.9738
+Monotonic -> MAE: 11.8052, RMSE: 17.4454
+Strict Monotonic -> MAE: 50.2284, RMSE: 60.7166
+Model checkpoint not found for cnn_transformer at: saved_models/FD003_cnn_transformer_best.keras. Skipping.
+
+Saved comparison results to: results/FD003/model_comparison_v2.md
+           Model  Params  Inference Time (ms/engine)   Raw MAE  Raw RMSE  Physics MAE (Monotonic)  Physics RMSE (Monotonic)  Physics MAE (Strict)  Physics RMSE (Strict)
+            LSTM   22849                   27.085600 12.292603 16.519308                13.089202                 18.015635             51.622787              61.898991
+             GRU   17345                   24.531710 11.987715 16.691871                12.820773                 18.556182             51.961315              62.098682
+          BILSTM   66337                   39.884498 11.965089 16.128481                12.943656                 17.830674             52.193913              62.235040
+        CNN_LSTM   29281                   20.025291 11.436143 14.864525                12.566141                 16.949276             50.761234              60.992409
+HYBRID_ATTENTION   62449                   35.969415 11.104945 15.973756                11.805187                 17.445364             50.228428              60.716609
+(.venv) PS D:\sem 02 apr 06-2026\3 subject project\Mtech_Predictive_Maintainance\Mtech_Predictive_Maintainance> py -3.13 -m evaluation.compare_all_models FD004
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1782016769.901871   17084 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1782016773.392025   17084 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+=========================================
+Comparing All Models on Dataset FD004
+=========================================
+Total engines evaluated: 237
+Total window sequences generated: 34081
+
+Evaluating model: LSTM
+I0000 00:00:1782016776.536365   17084 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+Raw -> MAE: 27.0456, RMSE: 35.3813
+Monotonic -> MAE: 28.5130, RMSE: 37.4879
+Strict Monotonic -> MAE: 65.8392, RMSE: 79.8002
+
+Evaluating model: GRU
+Raw -> MAE: 27.5192, RMSE: 35.8441
+Monotonic -> MAE: 28.8030, RMSE: 38.0314
+Strict Monotonic -> MAE: 65.2452, RMSE: 79.2700
+
+Evaluating model: BILSTM
+Raw -> MAE: 23.0103, RMSE: 30.3346
+Monotonic -> MAE: 24.7641, RMSE: 34.0127
+Strict Monotonic -> MAE: 63.1175, RMSE: 77.2281
+
+Evaluating model: CNN_LSTM
+Raw -> MAE: 22.7792, RMSE: 30.4693
+Monotonic -> MAE: 25.3534, RMSE: 35.2611
+Strict Monotonic -> MAE: 65.2917, RMSE: 79.3276
+
+Evaluating model: HYBRID_ATTENTION
+Raw -> MAE: 24.0148, RMSE: 31.7232
+Monotonic -> MAE: 26.9569, RMSE: 36.7887
+Strict Monotonic -> MAE: 64.9795, RMSE: 79.0888
+Model checkpoint not found for cnn_transformer at: saved_models/FD004_cnn_transformer_best.keras. Skipping.
+
+Saved comparison results to: results/FD004/model_comparison_v2.md
+           Model  Params  Inference Time (ms/engine)   Raw MAE  Raw RMSE  Physics MAE (Monotonic)  Physics RMSE (Monotonic)  Physics MAE (Strict)  Physics RMSE (Strict)
+            LSTM   22849                   19.399031 27.045555 35.381283                28.512955                 37.487881             65.839218              79.800199
+             GRU   17345                   25.114055 27.519194 35.844142                28.803019                 38.031439             65.245178              79.270034
+          BILSTM   66337                   87.189057 23.010271 30.334605                24.764080                 34.012688             63.117527              77.228140
+        CNN_LSTM   29281                   30.997642 22.779226 30.469277                25.353395                 35.261088             65.291718              79.327650
+HYBRID_ATTENTION   62449                   62.922462 24.014759 31.723157                26.956898                 36.788738             64.979485              79.088752
+(.venv) PS D:\sem 02 apr 06-2026\3 subject project\Mtech_Predictive_Maintainance\Mtech_Predictive_Maintainance> py -3.13 -m reasoning.run_reasoning --model all
+
+========== REASONING LAYER ==========
+
+Processing: results for model LSTM
+Confidence Thresholds -> P33=5.0511, P66=6.6193
+Saved: results\reasoning_results_lstm.csv
+Saved: results\reasoning_results.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     8
+HIGH        17
+LOW         25
+MEDIUM      50
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      33
+LOW       34
+MEDIUM    33
+Name: count, dtype: int64
+
+Processing: results for model GRU
+Confidence Thresholds -> P33=4.3836, P66=5.6062
+Saved: results\reasoning_results_gru.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     6
+HIGH        19
+LOW         25
+MEDIUM      50
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      33
+LOW       34
+MEDIUM    33
+Name: count, dtype: int64
+
+Processing: results for model BILSTM
+Confidence Thresholds -> P33=6.3564, P66=14.2196
+Saved: results\reasoning_results_bilstm.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL    11
+HIGH        14
+LOW         25
+MEDIUM      50
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      33
+LOW       34
+MEDIUM    33
+Name: count, dtype: int64
+
+Processing: results for model CNN_LSTM
+Confidence Thresholds -> P33=6.9553, P66=13.0256
+Saved: results\reasoning_results_cnn_lstm.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     7
+HIGH        18
+LOW         25
+MEDIUM      50
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      33
+LOW       34
+MEDIUM    33
+Name: count, dtype: int64
+
+Processing: results for model HYBRID_ATTENTION
+Confidence Thresholds -> P33=5.8703, P66=12.0493
+Saved: results\reasoning_results_hybrid_attention.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL    10
+HIGH        15
+LOW         25
+MEDIUM      50
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      33
+LOW       34
+MEDIUM    33
+Name: count, dtype: int64
+
+Processing: results/fd002 for model LSTM
+Confidence Thresholds -> P33=2.9214, P66=6.1362
+Saved: results/fd002\reasoning_results_lstm.csv
+Saved: results/fd002\reasoning_results.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     37
+HIGH         27
+LOW          63
+MEDIUM      126
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      84
+LOW       86
+MEDIUM    83
+Name: count, dtype: int64
+
+Processing: results/fd002 for model GRU
+Confidence Thresholds -> P33=3.9797, P66=6.1391
+Saved: results/fd002\reasoning_results_gru.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     21
+HIGH         43
+LOW          63
+MEDIUM      126
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      84
+LOW       86
+MEDIUM    83
+Name: count, dtype: int64
+
+Processing: results/fd002 for model BILSTM
+Confidence Thresholds -> P33=7.0293, P66=13.6296
+Saved: results/fd002\reasoning_results_bilstm.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     26
+HIGH         38
+LOW          63
+MEDIUM      126
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      84
+LOW       86
+MEDIUM    83
+Name: count, dtype: int64
+
+Processing: results/fd002 for model CNN_LSTM
+Confidence Thresholds -> P33=5.2490, P66=11.1770
+Saved: results/fd002\reasoning_results_cnn_lstm.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     37
+HIGH         27
+LOW          63
+MEDIUM      126
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      84
+LOW       86
+MEDIUM    83
+Name: count, dtype: int64
+
+Processing: results/fd002 for model HYBRID_ATTENTION
+Confidence Thresholds -> P33=4.7890, P66=10.6426
+Saved: results/fd002\reasoning_results_hybrid_attention.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     38
+HIGH         26
+LOW          63
+MEDIUM      126
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      84
+LOW       86
+MEDIUM    83
+Name: count, dtype: int64
+
+Processing: results/fd003 for model LSTM
+Confidence Thresholds -> P33=4.7110, P66=6.8790
+Saved: results/fd003\reasoning_results_lstm.csv
+Saved: results/fd003\reasoning_results.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL    13
+HIGH        12
+LOW         25
+MEDIUM      50
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      33
+LOW       34
+MEDIUM    33
+Name: count, dtype: int64
+
+Processing: results/fd003 for model GRU
+Confidence Thresholds -> P33=5.1947, P66=6.6843
+Saved: results/fd003\reasoning_results_gru.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     3
+HIGH        22
+LOW         25
+MEDIUM      50
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      33
+LOW       34
+MEDIUM    33
+Name: count, dtype: int64
+
+Processing: results/fd003 for model BILSTM
+Confidence Thresholds -> P33=6.8908, P66=12.4898
+Saved: results/fd003\reasoning_results_bilstm.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL    11
+HIGH        14
+LOW         25
+MEDIUM      50
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      33
+LOW       34
+MEDIUM    33
+Name: count, dtype: int64
+
+Processing: results/fd003 for model CNN_LSTM
+Confidence Thresholds -> P33=7.3641, P66=12.6660
+Saved: results/fd003\reasoning_results_cnn_lstm.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL    12
+HIGH        13
+LOW         25
+MEDIUM      50
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      33
+LOW       34
+MEDIUM    33
+Name: count, dtype: int64
+
+Processing: results/fd003 for model HYBRID_ATTENTION
+Confidence Thresholds -> P33=6.0948, P66=11.2141
+Saved: results/fd003\reasoning_results_hybrid_attention.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL    11
+HIGH        14
+LOW         25
+MEDIUM      50
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      33
+LOW       34
+MEDIUM    33
+Name: count, dtype: int64
+
+Processing: results/fd004 for model LSTM
+Confidence Thresholds -> P33=3.6965, P66=6.2704
+Saved: results/fd004\reasoning_results_lstm.csv
+Saved: results/fd004\reasoning_results.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     13
+HIGH         47
+LOW          59
+MEDIUM      118
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      78
+LOW       81
+MEDIUM    78
+Name: count, dtype: int64
+
+Processing: results/fd004 for model GRU
+Confidence Thresholds -> P33=5.8797, P66=6.6454
+Saved: results/fd004\reasoning_results_gru.csv
+
+Priority Distribution
+Reasoning_Priority
+HIGH       60
+LOW        59
+MEDIUM    118
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      78
+LOW       81
+MEDIUM    78
+Name: count, dtype: int64
+
+Processing: results/fd004 for model BILSTM
+Confidence Thresholds -> P33=7.2241, P66=13.6044
+Saved: results/fd004\reasoning_results_bilstm.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     11
+HIGH         49
+LOW          59
+MEDIUM      118
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      78
+LOW       81
+MEDIUM    78
+Name: count, dtype: int64
+
+Processing: results/fd004 for model CNN_LSTM
+Confidence Thresholds -> P33=5.9544, P66=11.9823
+Saved: results/fd004\reasoning_results_cnn_lstm.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     20
+HIGH         40
+LOW          59
+MEDIUM      118
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      78
+LOW       81
+MEDIUM    78
+Name: count, dtype: int64
+
+Processing: results/fd004 for model HYBRID_ATTENTION
+Confidence Thresholds -> P33=5.8291, P66=10.9540
+Saved: results/fd004\reasoning_results_hybrid_attention.csv
+
+Priority Distribution
+Reasoning_Priority
+CRITICAL     11
+HIGH         49
+LOW          59
+MEDIUM      118
+Name: count, dtype: int64
+
+Confidence Distribution
+Decision_Confidence
+HIGH      78
+LOW       81
+MEDIUM    78
+Name: count, dtype: int64
+
+Reasoning generation complete.
+(.venv) PS D:\sem 02 apr 06-2026\3 subject project\Mtech_Predictive_Maintainance\Mtech_Predictive_Maintainance> 
